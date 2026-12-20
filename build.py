@@ -2,31 +2,8 @@ from jinja2 import Environment, FileSystemLoader
 from pathlib import Path
 import shutil
 
-env  = Environment(loader=FileSystemLoader("templates"))
 
-output_dir = Path("docs")
-output_dir.mkdir(exist_ok=True)
-
-pages = [
-    "index.html",
-    "about.html",
-    "listen.html",
-    "ministry-groups.html",
-    "events.html",
-    "contact.html"
-]
-
-for page in pages:
-    template = env.get_template(page)
-
-    html = template.render()
-
-    output_file = output_dir / page
-    output_file.write_text(html, encoding="utf-8")
-
-    print(f"Built {output_file}")
-
-
+# DATA
 # ---------------------------------------------------------------------------
 # Sermons: add a new dict here for each new sermon.
 # "slug" becomes the filename.
@@ -44,7 +21,7 @@ SERMONS = [
         "date_display": "January 25, 2026",
         "author": "GLCF",
         "category": "Topical",
-        "image": "https://glcfellowship.ca/wp-content/uploads/2025/02/58-open-sermon-event-campaign-placeholder.webp",
+        "image": "static/images/salt.webp",
         "audio_url": "",
         "video_url": "",
         "scripture": "",
@@ -58,7 +35,7 @@ SERMONS = [
         "date_display": "February 21, 2025",
         "author": "GLCF",
         "category": "",
-        "image": "https://glcfellowship.ca/wp-content/uploads/2025/02/Screenshot-2025-04-10-at-6.25.00%20PM-768x430.png",
+        "image": "",
         "audio_url": "",
         "video_url": "",
         "scripture": "",
@@ -72,7 +49,7 @@ SERMONS = [
         "date_display": "February 20, 2025",
         "author": "GLCF",
         "category": "",
-        "image": "https://glcfellowship.ca/wp-content/uploads/2025/02/Screenshot-2025-04-10-at-6.27.10%20PM-768x428.png",
+        "image": "",
         "audio_url": "",
         "video_url": "",
         "scripture": "",
@@ -81,6 +58,44 @@ SERMONS = [
     },
 ]
 
+
+# SET UP
+env  = Environment(loader=FileSystemLoader("templates"))
+
+output_dir = Path("docs")
+output_dir.mkdir(exist_ok=True)
+
+# Regular page rendering (listen.html page not included here but is rendered separately below)
+pages = [
+    "index.html",
+    "about.html",
+    "ministry-groups.html",
+    "events.html",
+    "contact.html"
+]
+
+for page in pages:
+    template = env.get_template(page)
+
+    html = template.render()
+
+    output_file = output_dir / page
+    output_file.write_text(html, encoding="utf-8")
+
+    print(f"Built {output_file}")
+
+
+# Rendering for the Listen page
+listen_template = env.get_template("listen.html")
+
+html = listen_template.render(sermons=SERMONS)
+
+output_file = output_dir / "listen.html"
+output_file.write_text(html, encoding="utf-8")
+print(f"Built {output_file}")
+
+
+# Rendering for individual sermon pages
 sermon_template = env.get_template("base-sermon.html")
 
 for sermon in SERMONS:
