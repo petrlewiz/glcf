@@ -15,6 +15,20 @@ import shutil
 
 SERMONS = [
     {
+            "title": "The Great and Glorious Gospel",
+            "slug": "the-great-and-glorious-gospel",
+            "date": "2026-12-21",
+            "date_display": "December 21, 2026",
+            "author": "GLCF",
+            "category": "1 Timothy Series",
+            "image": "static/images/series_1_timothy.webp",
+            "audio_url": "https://archive.org/download/the-great-and-glorious-gospel/the-great-and-glorious-gospel.m4a",
+            "video_url": "",
+            "scripture": "",
+            "summary": "",
+            "body": "",
+    },
+    {
         "title": "Salt and Light",
         "slug": "salt-and-light",
         "date": "2026-01-25",
