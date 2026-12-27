@@ -86,13 +86,13 @@
           <!-- Audio -->
           <div class="give-option mb-4">
             <h2 class="h4 mb-3">Listen to the audio version</h2>
-            {% if sermon.audio_url %}
+            {% if sermon.spotify %}            
+            {{ sermon.spotify }}
+            {% elif sermon.audio_url %}            
             <audio controls preload="metadata" class="w-100">
               <source src="{{ sermon.audio_url }}" type="audio/mpeg">
               Your browser doesn’t support audio playback.
-              <a href="{{ sermon.audio_url }}">Download the audio</a>.
             </audio>
-            <p class="small mt-2 mb-0"><a href="{{ sermon.audio_url }}" download>Download audio</a></p>
             {% else %}
             <p class="mb-0 text-body-secondary">The audio for this message isn’t available yet. Please check back soon.</p>
             {% endif %}
