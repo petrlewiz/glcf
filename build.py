@@ -15,34 +15,34 @@ import shutil
 
 SERMONS = [
     {
-            "title": "The Great and Glorious Gospel",
-            "slug": "the-great-and-glorious-gospel",
-            "date": "2026-12-21",
-            "date_display": "December 21, 2026",
-            "author": "Pastor Dennis Lewis",
-            "category": "1 Timothy Series",
-            "image": "",
-            "spotify": '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/episode/3sbV2XBGxJuaG8D8ensxRW?utm_source=generator&si=0f5d560be7354e12" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
-            "audio_url": "",
-            "video_url": "",
-            "scripture": "1 Timothy 3:14-16",
-            "summary": "This is the summary",
-            "body": "This is the body",
+        "title": "The Great and Glorious Gospel",
+        "slug": "the-great-and-glorious-gospel",
+        "date": "2026-12-21",
+        "date_display": "December 21, 2026",
+        "author": "Pastor Dennis Lewis",
+        "category": "1 Timothy Series",
+        "image": "",
+        "spotify": '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/episode/3sbV2XBGxJuaG8D8ensxRW?utm_source=generator&si=0f5d560be7354e12" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
+        "audio_url": "",
+        "video_url": "",
+        "scripture": "1 Timothy 3:14-16",
+        "summary": "This is the summary",
+        "body": "This is the body",
     },
     {
-            "title": "Qualifications for Deacons",
-            "slug": "qualifications-for-deacons",
-            "date": "2026-12-27",
-            "date_display": "December 27, 2026",
-            "author": "Pastor Dennis Lewis",
-            "category": "1 Timothy Series",
-            "image": "",
-            "spotify": '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/episode/63aCjEsm2ZCBBVyOAVE3dg?utm_source=generator&si=270f7541deec4592" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
-            "audio_url": "",
-            "video_url": "",
-            "scripture": "1 Timothy 3:8-13",
-            "summary": "This is the summary",
-            "body": "This is the body",
+        "title": "Qualifications for Deacons",
+        "slug": "qualifications-for-deacons",
+        "date": "2026-12-27",
+        "date_display": "December 27, 2026",
+        "author": "Pastor Dennis Lewis",
+        "category": "1 Timothy Series",
+        "image": "",
+        "spotify": '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/episode/63aCjEsm2ZCBBVyOAVE3dg?utm_source=generator&si=270f7541deec4592" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
+        "audio_url": "",
+        "video_url": "",
+        "scripture": "1 Timothy 3:8-13",
+        "summary": "This is the summary",
+        "body": "This is the body",
     },
     {
         "title": "Salt and Light",
@@ -132,7 +132,7 @@ print(f"Built {output_file}")
 sermon_template = env.get_template("base-sermon.html")
 
 for sermon in SERMONS:
-    html = sermon_template.render(sermon=sermon, related_sermons=SERMONS)
+    html = sermon_template.render(sermon=sermon, other_sermons=SERMONS)
 
     output_file = output_dir / f"{sermon['slug']}.html"
     output_file.write_text(html, encoding="utf-8")
