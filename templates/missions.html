@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% set active_page = "missions" %}
+
+{% block title %}Missions – Gospel Lighthouse Christian Fellowship Ajax{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HERO -->
+<header class="hero missions text-white shadow" data-bs-theme="dark">
+  <div class="container position-relative">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-3">
+        <li class="breadcrumb-item"><a href="index.html" class="link-light link-underline-opacity-0">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Missions</li>
+      </ol>
+    </nav>
+    <div class="row">
+      <div class="col-lg-8">
+        <h1 class="display-3 mb-3">Missions</h1>
+        <p class="lead mb-0">Lighting the way with God’s Word, reaching beyond our walls.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- WHY WE GO -->
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+        <h2 class="display-5 mb-3">Why we go</h2>
+        <p class="lead mb-0">“Go therefore and make disciples of all nations.” Matthew 28:19 (ESV)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHERE WE SERVE -->
+<section class="section section-tint">
+  <div class="container">
+    <h2 class="display-5 text-center mb-5">Where we serve</h2>
+    <div class="row g-4">
+      {% for icon, name, text in [
+        ("geo-alt", "Local outreach", "Serving families and neighbours in Ajax and across Durham Region."),
+        ("map", "Across Canada", "Supporting churches and ministries in communities across the country."),
+        ("globe-americas", "Global missions", "Helping carry the Gospel to the nations.")
+      ] %}
+      <div class="col-md-4">
+        <article class="card leader-card h-100">
+          <div class="card-body p-4">
+            <i class="bi bi-{{ icon }} glow-icon" aria-hidden="true"></i>
+            <h3 class="h3 mb-2">{{ name }}</h3>
+            <p class="text-body-secondary mb-0">{{ text }}</p>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- PRAY, GIVE, GO -->
+<section class="section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="photo photo-lg ratio ratio-4x3">
+          <img src="static/images/help.webp" alt="People praying together" loading="lazy" onerror="this.remove()">
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <h2 class="h1 mb-4">How you can take part</h2>
+        <div class="milestone mb-4">
+          <h3 class="h4">Pray</h3>
+          <p class="mb-0">Lift up our missionaries and the people they serve.</p>
+        </div>
+        <div class="milestone mb-4">
+          <h3 class="h4">Give</h3>
+          <p class="mb-2">Help meet practical needs and fund the work.</p>
+          <button class="btn btn-outline-navy btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#giveModal">Give</button>
+        </div>
+        <div class="milestone">
+          <h3 class="h4">Go</h3>
+          <p class="mb-0">Serve with your time and gifts, close to home or abroad.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="section section-navy text-white your-place">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+        <h2 class="display-5 mb-3">Be part of the mission</h2>
+        <p class="lead">Tell us how you’d like to serve, and we’ll help you take the next step.</p>
+        <a href="contact.html" class="btn btn-gold btn-lg mt-2">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

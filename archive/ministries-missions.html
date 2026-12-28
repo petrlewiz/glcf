@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% set active_page = "ministries-and-missions" %}
+
+{% block title %}Ministries &amp; Missions – Gospel Lighthouse Christian Fellowship Ajax{% endblock %}
+
+{% block content %}
+
+{% set ministries = [
+  ("door-open", "Welcome Team", "Greet newcomers and help every guest feel at home on Sunday."),
+  ("music-note-beamed", "Worship Ministry", "Lead our congregation in worship through music and song."),
+  ("balloon-heart", "Children’s Ministry", "Help children learn about God’s love in a safe, caring environment."),
+  ("lightning-charge", "Youth Ministry", "A community for young people to build faith and lasting friendships."),
+  ("person-standing-dress", "Women’s Ministry", "A fellowship for women to grow in faith and encourage one another."),
+  ("person-standing", "Men’s Ministry", "A brotherhood for men to grow in faith and serve together."),
+  ("house-heart", "Life Groups", "Meet regularly with others to study God’s Word and share life together."),
+  ("people", "Small Groups", "Connect in a smaller setting for prayer, encouragement, and fellowship.")
+] %}
+
+<!-- PAGE HERO -->
+<header class="hero ministry text-white shadow" data-bs-theme="dark">
+  <div class="container position-relative">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-3">
+        <li class="breadcrumb-item"><a href="/" class="link-light link-underline-opacity-0">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Ministries &amp; Missions</li>
+      </ol>
+    </nav>
+    <div class="row">
+      <div class="col-lg-8">
+        <h1 class="display-3 mb-3">Ministries &amp; Missions</h1>
+        <p class="lead mb-4">Grow together in our church family and share God’s love beyond it.</p>
+        <a href="#ministries" class="btn btn-gold me-2 mb-2">Our ministries</a>
+        <a href="#missions" class="btn btn-outline-light mb-2">Our missions</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MINISTRIES -->
+<section class="section" id="ministries" style="scroll-margin-top: 7rem;">
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 text-center">
+        <h2 class="display-5 mb-3">Get involved</h2>
+        <p class="lead mb-0">Whatever your season of life, there’s a ministry where you can belong.</p>
+      </div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      {% for icon, name, text in ministries %}
+      <div class="col-md-6 col-lg-4">
+        <article class="card leader-card h-100">
+          <div class="card-body p-4">
+            <i class="bi bi-{{ icon }} glow-icon" aria-hidden="true"></i>
+            <h3 class="h3 mb-2">{{ name }}</h3>
+            <p class="text-body-secondary">{{ text }}</p>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- MISSIONS -->
+<section class="section section-tint" id="missions" style="scroll-margin-top: 7rem;">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <h2 class="display-5 mb-3">Missions</h2>
+        <p class="lead">We are called to carry the Gospel to our neighbours and to the nations.</p>
+        <a href="contact.html" class="btn btn-gold btn-lg">Join a mission</a>
+      </div>
+      <div class="col-lg-7">
+        <ul class="list-unstyled mb-0">
+          <li class="d-flex gap-3 mb-4">
+            <i class="bi bi-geo-alt fs-2" aria-hidden="true"></i>
+            <div>
+              <h3 class="h4">Local outreach</h3>
+              <p class="mb-0">Serving families and neighbours in Ajax and across Durham Region.</p>
+            </div>
+          </li>
+          <li class="d-flex gap-3 mb-4">
+            <i class="bi bi-globe-americas fs-2" aria-hidden="true"></i>
+            <div>
+              <h3 class="h4">Global missions</h3>
+              <p class="mb-0">Supporting the work of the Gospel around the world.</p>
+            </div>
+          </li>
+          <li class="d-flex gap-3">
+            <i class="bi bi-heart fs-2" aria-hidden="true"></i>
+            <div>
+              <h3 class="h4">Pray and give</h3>
+              <p class="mb-2">Stand with our missions through prayer and generosity.</p>
+              <button class="btn btn-outline-navy btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#giveModal">Give to missions</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAY CONNECTED -->
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+        <h2 class="display-5 mb-3">Find your place</h2>
+        <p class="lead">Whether you want to serve, grow in faith, or build lasting friendships, we’d love to hear from you.</p>
+        <a href="contact.html" class="btn btn-gold btn-lg mt-3">Get involved</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

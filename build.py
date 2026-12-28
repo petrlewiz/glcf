@@ -102,7 +102,7 @@ output_dir.mkdir(exist_ok=True)
 pages = [
     "index.html",
     "about.html",
-    "ministry-groups.html",
+    "missions.html",
     "events.html",
     "contact.html"
 ]

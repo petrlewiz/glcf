@@ -50,6 +50,7 @@ h2, h3, h4 { color: var(--glc-navy); }
 .glc-nav .nav-link:hover, .glc-nav .nav-link.active { color: var(--glc-gold-dark); }
 .glc-mega { min-width: 22rem; border: 0; border-radius: 1rem; box-shadow: 0 1rem 2.5rem rgba(20,33,61,.15); }
 @media (min-width: 992px) { .glc-nav .dropdown:hover > .dropdown-menu { display: block; } }
+.glc-nav .nav-item {margin-inline: 0.2rem;}
 
 /* Hero — a beam of light from the upper right */
 .hero {
@@ -100,6 +101,16 @@ h2, h3, h4 { color: var(--glc-navy); }
   background:
         linear-gradient(rgba(0,0,0,0.70), rgba(0,0,0,0.70)),
         url('./images/lighthouse.webp') center/cover no-repeat;
+
+  overflow: hidden;
+}
+
+.hero.missions {
+  position: relative;
+  padding: 8rem 0 8rem;  
+  background:
+        linear-gradient(rgba(0,0,0,0.60), rgba(0,0,0,0.60)),
+        url('./images/missions.webp') center/cover no-repeat;
 
   overflow: hidden;
 }
