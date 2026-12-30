@@ -76,11 +76,7 @@
             <iframe src="{{ sermon.video_url }}" title="Video: {{ sermon.title }}"
                     allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
                     allowfullscreen loading="lazy"></iframe>
-          </div>
-          {% elif sermon.image %}
-          <div class="photo photo-lg mb-4">
-            <img src="{{ sermon.image }}" alt="" class="img-fluid d-block w-100">
-          </div>
+          </div>          
           {% endif %}
 
           <!-- Audio -->
@@ -111,7 +107,7 @@
         </article>
       </div>
 
-      <!-- RELATED SERMONS -->
+      <!-- OTHER SERMONS -->
       {% set others = other_sermons | rejectattr("slug", "equalto", sermon.slug) | list %}
       {% if others %}
       <aside class="col-lg-4" aria-labelledby="related-heading">
@@ -119,9 +115,6 @@
         <div class="d-flex flex-column gap-3">
           {% for item in others[:3] %}
           <article class="card sermon-card">
-            {% if item.image %}
-            <img src="{{ item.image }}" class="card-img-top" alt="" loading="lazy">
-            {% endif %}
             <div class="card-body">
               <p class="small text-body-secondary mb-1">
                 <time datetime="{{ item.date }}">{{ item.date_display | default(item.date) }}</time>

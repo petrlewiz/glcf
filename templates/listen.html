@@ -7,18 +7,27 @@
 {% block content %}
 
 <!-- PAGE HEADER -->
-<header class="hero text-white py-5" data-bs-theme="dark">
+<header class="hero text-white py-5" data-bs-theme="dark">  
   <div class="container position-relative">
-    <nav aria-label="breadcrumb">
-      <ol class="breadcrumb mb-3">
-        <li class="breadcrumb-item"><a href="/" class="link-light link-underline-opacity-0">Home</a></li>
-        <li class="breadcrumb-item active" aria-current="page">Listen</li>
-      </ol>
-    </nav>
-    <div class="row">
-      <div class="col-lg-8">
-        <h1 class="display-3 mb-3">Listen</h1>
-        <p class="lead mb-0">Catch up on the latest messages and be encouraged in your faith, wherever you are.</p>
+    <div class="row g-5">
+      <div class="col-lg-8">    
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-3">
+            <li class="breadcrumb-item"><a href="/" class="link-light link-underline-opacity-0">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Listen</li>
+          </ol>
+        </nav>
+        <div class="row">
+          <div class="col-lg-8">
+            <h1 class="display-3 mb-3">Listen</h1>
+            <p class="lead mb-0">Catch up on the latest messages and be encouraged in your faith, wherever you are.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="hero-listen-img text-center">
+          <img src="static/images/mic.webp" class="img-fluid rounded-4"  alt="Gospel Lighthouse Christian Fellowship Ajax">
+        </div>
       </div>
     </div>
   </div>
@@ -35,12 +44,15 @@
       <div class="col-md-6 col-lg-4">
         <article class="card sermon-card h-100">
           {% if item.image %}
-            <img src="{{ item.image }}" class="card-img-top" style="height: 200px; object-fit: contain;" alt="" loading="lazy">
+            <img src="{{ item.image }}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="" loading="lazy">
           {% else %}
             <img src="static/images/headphone.png" class="card-img-top" style="height: 200px; object-fit: contain;" alt="" loading="lazy">
           {% endif %}  
           <div class="card-body">
             <p class="small text-body-secondary mb-1"><time datetime="{{ item.date }}">{{ item.date_display }}</time></p>
+            {% if item.category %}
+              <span class="badge rounded-pill text-bg-warning mb-3">{{ item.category }}</span>
+            {% endif %}
             <h2 class="h5 card-title mb-2"><a href="{{ item.slug }}.html" class="stretched-link">{{ item.title }}</a></h2>
             {% if item.author %}<p class="small text-body-secondary mb-0">By {{ item.author }}</p>{% endif %}
           </div>
