@@ -126,6 +126,9 @@
               <p class="small text-body-secondary mb-1">
                 <time datetime="{{ item.date }}">{{ item.date_display | default(item.date) }}</time>
               </p>
+              {% if item.category %}
+                <span class="badge rounded-pill text-bg-warning mb-3">{{ item.category }}</span>
+              {% endif %}
               <h3 class="h5 card-title mb-2">
                 <a href="{{ item.slug }}.html" class="stretched-link">{{ item.title }}</a>
               </h3>
