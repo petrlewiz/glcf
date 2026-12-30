@@ -100,7 +100,7 @@ h2, h3, h4 { color: var(--glc-navy); }
   padding: 8rem 0 8rem;  
   background:
         linear-gradient(rgba(0,0,0,0.70), rgba(0,0,0,0.70)),
-        url('./images/lighthouse.webp') center/cover no-repeat;
+        url('./images/worship.webp') center/cover no-repeat;
 
   overflow: hidden;
 }
