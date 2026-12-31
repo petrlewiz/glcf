@@ -196,6 +196,6 @@ h2, h3, h4 { color: var(--glc-navy); }
 /* Missions cards */
 .missions-cta{
   background:
-        linear-gradient(rgba(0,0,0,0.80), rgba(0,0,0,0.80)),
+        linear-gradient(rgba(0,0,0,0.70), rgba(0,0,0,0.70)),
         url('./images/map.webp') center/cover no-repeat;
 }
